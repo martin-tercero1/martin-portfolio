@@ -1,0 +1,55 @@
+---
+import { EMAIL, LINKEDIN, GITHUB, RESUME_PATH } from "@/consts";
+
+const links = [
+  { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
+  { label: "LinkedIn", value: "in/martin-tercero", href: LINKEDIN },
+  { label: "GitHub", value: "martin-tercero1", href: GITHUB },
+  { label: "Résumé", value: "Download PDF ↓", href: RESUME_PATH, download: true },
+];
+const year = new Date().getFullYear();
+---
+
+<footer id="contact" class="border-t border-line bg-surface/40">
+  <div class="shell py-16 md:py-20">
+    <div class="grid gap-12 lg:grid-cols-[1fr_auto] lg:gap-20">
+      <div>
+        <p class="eyebrow mb-5">Contact</p>
+        <h2
+          class="max-w-[18ch] font-display text-3xl font-medium leading-tight tracking-tight text-ink sm:text-4xl"
+        >
+          Have a backend that needs an owner?
+        </h2>
+        <p class="mt-5 max-w-prose leading-relaxed text-slate">
+          I'm open to full-time roles and client work, remote from Nicaragua 🇳🇮 and
+          working comfortably across US time zones in English or Spanish.
+        </p>
+      </div>
+
+      <dl class="flex flex-col gap-5 lg:min-w-[17rem]">
+        {
+          links.map((link) => (
+            <div class="border-b border-line pb-4">
+              <dt class="eyebrow mb-1.5">{link.label}</dt>
+              <dd>
+                <a
+                  href={link.href}
+                  download={link.download}
+                  target={link.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  class="link-underline break-all font-mono text-sm"
+                >
+                  {link.value}
+                </a>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <p class="mt-16 font-mono text-xs text-slate">
+      © {year} Martin Tercero Alfaro · Full Stack Developer
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+
+const { projects } = Astro.props;
+---
+
+<section
+  id="archive"
+  class="shell pb-16 md:pb-24"
+  aria-labelledby="archive-heading"
+>
+  <details class="group">
+    <summary
+      class="section-head cursor-pointer list-none pb-3 transition-colors hover:border-cobalt-dim [&::-webkit-details-marker]:hidden"
+    >
+      <h2 id="archive-heading" class="eyebrow">Archive</h2>
+      <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+      <span class="font-mono text-eyebrow text-slate">
+        {projects.length} earlier builds
+      </span>
+      <span
+        class="font-mono text-eyebrow text-cobalt transition-transform duration-200 group-open:rotate-90"
+        aria-hidden="true">▸</span
+      >
+    </summary>
+
+    <p class="mt-5 max-w-prose text-sm leading-relaxed text-slate">
+      Earlier client sites, personal projects, and coursework — kept for range,
+      not weight.
+    </p>
+
+    <ul class="mt-6 divide-y divide-line border-y border-line">
+      {
+        projects.map((project) => {
+          const p = project.data;
+          return (
+            <li class="grid grid-cols-1 items-baseline gap-x-6 gap-y-1.5 py-3.5 sm:grid-cols-[11.5rem_1fr_auto] sm:py-3">
+              <div class="flex items-baseline gap-3">
+                <span class="font-mono text-xs text-slate">{p.year}</span>
+                <span class="font-medium text-ink">{p.title}</span>
+              </div>
+
+              <p class="text-sm leading-snug text-slate">{p.summary}</p>
+
+              <div class="flex items-center gap-4 font-mono text-xs">
+                {p.liveDemo && (
+                  <a
+                    href={p.liveDemo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-underline"
+                  >
+                    site ↗
+                  </a>
+                )}
+                {p.sourceCode && (
+                  <a
+                    href={p.sourceCode}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-underline"
+                  >
+                    code ↗
+                  </a>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </details>
+</section>

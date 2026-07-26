@@ -1,25 +1,33 @@
 ---
-import Header from "@/components/Header/Header"
-import Hero from "@/components/Hero/Hero"
-import Skills from "@/components/Skills/Skills"
-import Layout from "@/layouts/Layout.astro"
-import About from "@/components/About/About"
-import Projects from "@/components/Projects/Projects"
-import Footer from "@/components/Footer/Footer"
-
 import { getCollection } from "astro:content";
-const projects = await getCollection("projects");
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/Nav.astro";
+import Hero from "@/components/Hero.astro";
+import Now from "@/components/Now.astro";
+import Work from "@/components/Work.astro";
+import Archive from "@/components/Archive.astro";
+import Stack from "@/components/Stack.astro";
+import Contact from "@/components/Contact.astro";
 
-import '@/styles/globals.css'
+const all = await getCollection("projects");
+const byOrder = (a: (typeof all)[number], b: (typeof all)[number]) =>
+  a.data.order - b.data.order;
+
+const featured = all.filter((p) => p.data.tier === "featured").sort(byOrder);
+const archive = all.filter((p) => p.data.tier === "archive").sort(byOrder);
 ---
 
-<!-- Should get the collection of projects to display them-->
-
-<Layout title="Martin Tercero | Jr. Fullstack Developer">
-	<Header title="Header"></Header>
-	<Hero title="Hero"/>
-	<Skills title="Skills"></Skills>
-	<About title="About"></About>
-	<Projects projects={projects} />
-	<Footer title="Footer"></Footer>
+<Layout
+  title="Martin Tercero — Full Stack Developer, backend architecture"
+  description="Full stack developer in Nicaragua. I design and maintain the REST APIs, integrations, and server-side logic that React apps depend on — currently architecting backend systems at Top Floor Marketing."
+>
+  <Nav />
+  <main id="main">
+    <Hero />
+    <Now />
+    <Work projects={featured} />
+    <Archive projects={archive} />
+    <Stack />
+  </main>
+  <Contact />
 </Layout>
