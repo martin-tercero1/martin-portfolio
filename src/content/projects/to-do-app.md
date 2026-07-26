@@ -1,9 +1,15 @@
 ---
 title: "To-Do App"
-description: "This web app was created using the Intro to React course by Platzi and improved with the Render Patterns course by Platzi. The styles were implemented from a Figma Community Design"
-image: "./img/projects/to-do-app.png"
+tier: "archive"
+method: "GET"
+endpoint: "/to-do-app"
+status: "200 OK"
+year: "2022"
+role: "Frontend"
+context: "Platzi coursework"
+summary: "React to-do app built while learning render patterns and state management."
+stack: ["React", "Tailwind CSS"]
 sourceCode: "https://github.com/martin-tercero1/curso-react-intro"
 liveDemo: "https://to-do-lake-mu.vercel.app"
-technologies: ["React", "Tailwind"]
-order: 2
+order: 13
 ---

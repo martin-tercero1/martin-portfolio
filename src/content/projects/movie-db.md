@@ -1,9 +1,15 @@
 ---
 title: "Movie DB"
-description: "Learned to fetch data from the MovieDB API using Javascript to retrieve information like genres, movie titles and descriptions. I did not create the design, I just adapt it to my desired result."
-image: "./img/projects/movie-db-app.webp"
+tier: "archive"
+method: "GET"
+endpoint: "/movie-db"
+status: "200 OK"
+year: "2022"
+role: "Frontend"
+context: "Personal project"
+summary: "Vanilla JavaScript client fetching genres, titles, and descriptions from the MovieDB API."
+stack: ["JavaScript", "REST API"]
 sourceCode: "https://github.com/martin-tercero1/moviebd-api-project"
 liveDemo: "https://martin-tercero1.github.io/moviebd-api-project/"
-technologies: ["JavaScript"]
-order: 5
+order: 14
 ---

@@ -1,9 +1,15 @@
 ---
-title: "Batata Bit Landing Page"
-description: "First responsive website that I built using HTML and CSS, this is a clone of a real website used by the company LINK>"
-image: "./img/projects/batatabit responsive.webp"
+title: "Batata Bit"
+tier: "archive"
+method: "GET"
+endpoint: "/batata-bit"
+status: "200 OK"
+year: "2021"
+role: "Frontend"
+context: "Platzi coursework"
+summary: "First mobile-first responsive build, done as a clone exercise."
+stack: ["HTML", "CSS"]
 sourceCode: "https://github.com/martin-tercero1/mobileFirst"
 liveDemo: "https://martin-tercero1.github.io/mobileFirst/"
-technologies: ["HTML", "CSS"]
-order: 11
+order: 17
 ---

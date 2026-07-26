@@ -1,0 +1,421 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+
+const { projects } = Astro.props;
+
+const methodClass: Record<string, string> = {
+  GET: "method-get",
+  POST: "method-post",
+  PUT: "method-post",
+  WS: "method-ws",
+};
+---
+
+{/*
+  Selected work as an API client: the rail is the route list, the panel is the
+  response. Switching routes is the one interactive moment on the page, so the
+  motion budget is spent here and nowhere else.
+*/}
+<section id="work" class="shell pb-16 md:pb-24" aria-labelledby="work-heading">
+  <div class="section-head">
+    <h2 id="work-heading" class="eyebrow">Selected work</h2>
+    <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
+    <span class="font-mono text-eyebrow text-slate">
+      {projects.length} endpoints
+    </span>
+  </div>
+
+  <div
+    class="mt-10 grid overflow-hidden rounded-panel border border-line bg-surface lg:grid-cols-[20rem_1fr]"
+  >
+    {/* Route list */}
+    <div
+      role="tablist"
+      aria-label="Selected projects"
+      class="work-rail relative flex overflow-x-auto border-b border-line lg:flex-col lg:overflow-x-visible lg:border-b-0 lg:border-r"
+    >
+      <span class="work-indicator" aria-hidden="true"></span>
+
+      {
+        projects.map((project, i) => {
+          const p = project.data;
+          return (
+            <button
+              type="button"
+              role="tab"
+              id={`tab-${project.slug}`}
+              aria-controls={`panel-${project.slug}`}
+              aria-selected={i === 0 ? "true" : "false"}
+              tabindex={i === 0 ? 0 : -1}
+              class="work-tab group shrink-0 border-r border-line px-4 py-3.5 text-left last:border-r-0 lg:w-full lg:border-b lg:border-r-0 lg:px-5 lg:py-4 lg:last:border-b-0"
+            >
+              <span class="flex items-center gap-2">
+                <span class={`method ${methodClass[p.method]}`}>{p.method}</span>
+                <span class="work-tab-endpoint font-mono text-[0.6875rem] text-slate">
+                  {p.endpoint}
+                </span>
+              </span>
+              <span class="mt-2 flex items-baseline gap-2">
+                <span class="work-tab-title font-medium text-slate">
+                  {p.title}
+                </span>
+                <span class="ml-auto hidden font-mono text-[0.6875rem] text-slate lg:inline">
+                  {p.year}
+                </span>
+              </span>
+            </button>
+          );
+        })
+      }
+    </div>
+
+    {/* Response panels */}
+    <div class="min-w-0 lg:min-h-[30rem]">
+      {
+        projects.map((project, i) => {
+          const p = project.data;
+          const gone = p.status === "410 Gone";
+          const rows = [
+            { term: "The problem", def: p.problem },
+            { term: "What I built", def: p.built },
+            { term: "What was hard", def: p.hard },
+          ].filter((row) => row.def);
+
+          return (
+            <div
+              role="tabpanel"
+              id={`panel-${project.slug}`}
+              aria-labelledby={`tab-${project.slug}`}
+              tabindex="0"
+              hidden={i !== 0}
+              class="work-panel focus-visible:outline-none"
+            >
+              {/* Status bar mirrors the hero's response header */}
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-line bg-raised px-5 py-3">
+                <span class={`method ${methodClass[p.method]}`}>{p.method}</span>
+                <span class="font-mono text-xs text-slate">{p.endpoint}</span>
+                <span
+                  class={`ml-auto font-mono text-xs ${gone ? "text-slate" : "text-ok"}`}
+                >
+                  {p.status}
+                </span>
+              </div>
+
+              <div class="grid gap-8 p-5 md:p-7 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
+                <div class="min-w-0">
+                  <h3 class="font-display text-2xl font-medium tracking-tight text-ink sm:text-[1.75rem]">
+                    {p.title}
+                  </h3>
+                  <p class="mt-1.5 font-mono text-xs text-slate">
+                    {p.context} · {p.year}
+                  </p>
+                  <p class="mt-2 font-mono text-xs text-cobalt">{p.role}</p>
+
+                  <p class="mt-5 max-w-prose leading-relaxed text-ink/90">
+                    {p.summary}
+                  </p>
+
+                  {gone && p.statusNote && (
+                    <p class="mt-5 border-l-2 border-line bg-ground/60 py-2.5 pl-4 pr-3 text-sm leading-relaxed text-slate">
+                      {p.statusNote}
+                    </p>
+                  )}
+
+                  <ul class="mt-6 flex flex-wrap gap-2" aria-label="Stack">
+                    {p.stack.map((tech) => (
+                      <li class="chip">{tech}</li>
+                    ))}
+                  </ul>
+
+                  {(p.sourceCode || p.liveDemo) && (
+                    <div class="mt-6 flex flex-wrap items-center gap-5">
+                      {p.liveDemo && (
+                        <a
+                          href={p.liveDemo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="link-underline font-mono text-sm"
+                        >
+                          Visit site ↗
+                        </a>
+                      )}
+                      {p.sourceCode && (
+                        <a
+                          href={p.sourceCode}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="link-underline font-mono text-sm"
+                        >
+                          Source ↗
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <dl class="flex flex-col gap-5 border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
+                  {rows.map((row, r) => (
+                    <div class="case-row" style={`--i:${r}`}>
+                      <dt class="eyebrow mb-2">{row.term}</dt>
+                      <dd class="text-sm leading-relaxed text-slate">
+                        {row.def}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+{/* Without JS every panel stays open, so the work is never hidden behind a script. */}
+<noscript>
+  <style>
+    .work-panel[hidden] {
+      display: block !important;
+    }
+    .work-rail {
+      display: none;
+    }
+  </style>
+</noscript>
+
+<style>
+  .work-tab {
+    transition:
+      background-color 160ms ease,
+      transform 160ms var(--ease-out);
+  }
+
+  /* Touch devices fire hover on tap, so gate it. */
+  @media (hover: hover) and (pointer: fine) {
+    .work-tab:hover {
+      background-color: theme("colors.raised");
+    }
+    .work-tab:hover .work-tab-title {
+      color: theme("colors.ink");
+    }
+  }
+
+  .work-tab:active {
+    transform: scale(0.985);
+  }
+
+  .work-tab[aria-selected="true"] {
+    background-color: theme("colors.raised");
+  }
+
+  /* The horizontal strip has no sliding marker, so the selected tab carries
+     its own underline. Inset shadow keeps it out of the layout. */
+  @media (max-width: 1023px) {
+    .work-tab[aria-selected="true"] {
+      box-shadow: inset 0 -2px 0 theme("colors.cobalt");
+    }
+  }
+  .work-tab[aria-selected="true"] .work-tab-title {
+    color: theme("colors.ink");
+  }
+  .work-tab[aria-selected="true"] .work-tab-endpoint {
+    color: theme("colors.cobalt");
+  }
+
+  /* Sliding marker — the one piece of motion that tracks selection.
+     Vertical rail only; the horizontal strip uses the row tint instead. */
+  .work-indicator {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 0;
+    background: theme("colors.cobalt");
+    opacity: 0;
+    display: none;
+    transition:
+      transform 240ms var(--ease-out),
+      height 240ms var(--ease-out),
+      opacity 160ms ease;
+  }
+
+  @media (min-width: 1024px) {
+    .work-indicator {
+      display: block;
+    }
+    .work-indicator[data-ready] {
+      opacity: 1;
+    }
+  }
+
+  /* Enter transition. Transitions rather than keyframes so rapid tab
+     switching retargets instead of restarting. */
+  .work-panel {
+    transition:
+      opacity 200ms var(--ease-out),
+      transform 200ms var(--ease-out);
+  }
+  .work-panel[data-enter] {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  .case-row {
+    transition:
+      opacity 260ms var(--ease-out),
+      transform 260ms var(--ease-out);
+    transition-delay: calc(var(--i) * 45ms);
+  }
+  .work-panel[data-enter] .case-row {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  /* Reduced motion keeps the fade (it aids comprehension) and drops the travel. */
+  @media (prefers-reduced-motion: reduce) {
+    .work-tab:active {
+      transform: none;
+    }
+    .work-indicator {
+      transition: opacity 160ms ease;
+    }
+    .work-panel[data-enter],
+    .work-panel[data-enter] .case-row {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const rail = document.querySelector<HTMLElement>(".work-rail");
+  const tabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".work-tab"),
+  );
+  const indicator = document.querySelector<HTMLElement>(".work-indicator");
+
+  if (rail && tabs.length) {
+    const panelFor = (tab: HTMLButtonElement) =>
+      document.getElementById(tab.getAttribute("aria-controls") ?? "");
+
+    const moveIndicator = (tab: HTMLButtonElement) => {
+      if (!indicator) return;
+      indicator.style.height = `${tab.offsetHeight}px`;
+      indicator.style.transform = `translateY(${tab.offsetTop}px)`;
+      indicator.dataset.ready = "";
+    };
+
+    const select = (next: HTMLButtonElement, focus = true) => {
+      if (next.getAttribute("aria-selected") === "true") return;
+
+      for (const tab of tabs) {
+        const isNext = tab === next;
+        tab.setAttribute("aria-selected", isNext ? "true" : "false");
+        tab.tabIndex = isNext ? 0 : -1;
+
+        const panel = panelFor(tab);
+        if (!panel) continue;
+
+        if (isNext) {
+          panel.hidden = false;
+          // Start from the entering state, then release it next frame so the
+          // transition actually runs (display:none can't transition).
+          panel.dataset.enter = "";
+          void panel.offsetWidth;
+          requestAnimationFrame(() => delete panel.dataset.enter);
+        } else {
+          panel.hidden = true;
+          delete panel.dataset.enter;
+        }
+      }
+
+      moveIndicator(next);
+      revealInRail(next);
+      if (focus) next.focus();
+    };
+
+    // On the horizontal strip the selected tab can sit off-screen; centre it.
+    // Tweened by hand because scrollTo({behavior:"smooth"}) is unreliable on
+    // scroll containers across engines — this behaves the same everywhere.
+    let railTween = 0;
+    const revealInRail = (tab: HTMLButtonElement) => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      if (max <= 0) return;
+
+      const from = rail.scrollLeft;
+      const to = Math.max(
+        0,
+        Math.min(max, tab.offsetLeft - (rail.clientWidth - tab.offsetWidth) / 2),
+      );
+      if (Math.abs(to - from) < 1) return;
+
+      cancelAnimationFrame(railTween);
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        rail.scrollLeft = to;
+        return;
+      }
+
+      const start = performance.now();
+      const duration = 240;
+      const step = (now: number) => {
+        const p = Math.min((now - start) / duration, 1);
+        // Matches --ease-out so the rail and the marker move as one gesture.
+        const eased = 1 - Math.pow(1 - p, 3);
+        rail.scrollLeft = from + (to - from) * eased;
+        if (p < 1) railTween = requestAnimationFrame(step);
+      };
+      railTween = requestAnimationFrame(step);
+    };
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => select(tab, false));
+    }
+
+    rail.addEventListener("keydown", (event) => {
+      const current = tabs.findIndex(
+        (tab) => tab === document.activeElement,
+      );
+      if (current === -1) return;
+
+      const horizontal = window.innerWidth < 1024;
+      const prevKey = horizontal ? "ArrowLeft" : "ArrowUp";
+      const nextKey = horizontal ? "ArrowRight" : "ArrowDown";
+
+      let target = -1;
+      if (event.key === nextKey) target = (current + 1) % tabs.length;
+      else if (event.key === prevKey)
+        target = (current - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") target = 0;
+      else if (event.key === "End") target = tabs.length - 1;
+
+      if (target !== -1) {
+        event.preventDefault();
+        select(tabs[target]);
+      }
+    });
+
+    // Position the marker on the initially selected tab, and keep it aligned
+    // when the rail reflows between horizontal and vertical.
+    const selected = () =>
+      tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
+
+    const sync = () => {
+      const tab = selected();
+      if (tab) moveIndicator(tab);
+    };
+
+    // Keyboard users tabbing straight into a panel should still see its route.
+    for (const tab of tabs) {
+      tab.addEventListener("focus", () => revealInRail(tab));
+    }
+
+    if (document.fonts?.ready) document.fonts.ready.then(sync);
+    sync();
+    window.addEventListener("resize", sync);
+  }
+</script>
