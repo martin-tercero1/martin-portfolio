@@ -1,9 +1,24 @@
 ---
+import { useTranslations, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
 const links = [
-  { href: "#work", label: "work" },
-  { href: "#archive", label: "archive" },
-  { href: "#stack", label: "stack" },
-  { href: "#contact", label: "contact" },
+  { href: "#work", label: t("nav.work") },
+  { href: "#archive", label: t("nav.archive") },
+  { href: "#stack", label: t("nav.stack") },
+  { href: "#contact", label: t("nav.contact") },
+];
+
+// The toggle shows both locales; the current one is inert, the other links out.
+const locales: { code: Lang; label: string; href: string }[] = [
+  { code: "en", label: "EN", href: "/" },
+  { code: "es", label: "ES", href: "/es/" },
 ];
 ---
 
@@ -21,19 +36,60 @@ const links = [
       martin<span class="text-cobalt">.</span>tercero
     </a>
 
-    <ul class="flex items-center gap-4 sm:gap-7">
-      {
-        links.map((link) => (
-          <li>
-            <a
-              href={link.href}
-              class="font-mono text-[0.6875rem] text-slate no-underline transition-colors hover:text-ink sm:text-xs"
-            >
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="flex items-center gap-4 sm:gap-7">
+      <ul class="flex items-center gap-4 sm:gap-7">
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="font-mono text-[0.6875rem] text-slate no-underline transition-colors hover:text-ink sm:text-xs"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div
+        class="flex items-center gap-1 font-mono text-[0.6875rem] sm:text-xs"
+        role="group"
+        aria-label="Language"
+      >
+        {
+          locales.map((l, i) => (
+            <>
+              {i > 0 && <span class="text-line" aria-hidden="true">/</span>}
+              {l.code === lang ? (
+                <span class="text-ink" aria-current="true">
+                  {l.label}
+                </span>
+              ) : (
+                <a
+                  href={l.href}
+                  data-set-lang={l.code}
+                  hreflang={l.code}
+                  class="text-slate no-underline transition-colors hover:text-ink"
+                >
+                  {l.label}
+                </a>
+              )}
+            </>
+          ))
+        }
+      </div>
+    </div>
   </nav>
 </header>
+
+{/* Persist an explicit choice so auto-detect never overrides it on return. */}
+<script is:inline>
+  document.querySelectorAll("[data-set-lang]").forEach(function (el) {
+    el.addEventListener("click", function () {
+      try {
+        localStorage.setItem("lang", el.getAttribute("data-set-lang"));
+      } catch (e) {}
+    });
+  });
+</script>

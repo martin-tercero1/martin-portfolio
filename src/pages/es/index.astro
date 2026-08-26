@@ -1,0 +1,13 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Home from "@/components/Home.astro";
+import { ui } from "@/i18n/ui";
+---
+
+<Layout
+  lang="es"
+  title={ui.es["meta.title"]}
+  description={ui.es["meta.description"]}
+>
+  <Home lang="es" />
+</Layout>

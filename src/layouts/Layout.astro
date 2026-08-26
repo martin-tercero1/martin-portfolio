@@ -7,23 +7,54 @@ import "@fontsource/ibm-plex-sans/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import "../styles/globals.css";
+import { useTranslations, type Lang } from "@/i18n/ui";
 
 interface Props {
+  lang: Lang;
   title: string;
   description: string;
 }
 
-const { title, description } = Astro.props;
+const { lang, title, description } = Astro.props;
+const t = useTranslations(lang);
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternates = [
+  { hreflang: "en", href: new URL("/", Astro.site) },
+  { hreflang: "es", href: new URL("/es/", Astro.site) },
+  { hreflang: "x-default", href: new URL("/", Astro.site) },
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Runs before paint: honor a saved choice, else send Spanish browsers to /es/. */}
+    <script is:inline>
+      (function () {
+        try {
+          var path = location.pathname;
+          var isEs = path === "/es" || path.indexOf("/es/") === 0;
+          var saved = localStorage.getItem("lang");
+          if (saved === "es" && !isEs) {
+            location.replace("/es/" + location.hash);
+          } else if (saved === "en" && isEs) {
+            location.replace("/" + location.hash);
+          } else if (!saved && !isEs) {
+            var pref = (navigator.language || "").toLowerCase();
+            if (pref.indexOf("es") === 0) location.replace("/es/" + location.hash);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {
+      alternates.map((a) => (
+        <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+      ))
+    }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon_io/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/favicon_io/apple-touch-icon.png" />
@@ -42,7 +73,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       href="#main"
       class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-signal focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:text-ground"
     >
-      Skip to content
+      {t("skip")}
     </a>
     <slot />
   </body>

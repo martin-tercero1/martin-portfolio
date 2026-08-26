@@ -1,0 +1,34 @@
+---
+import { getCollection } from "astro:content";
+import Nav from "@/components/Nav.astro";
+import Hero from "@/components/Hero.astro";
+import Now from "@/components/Now.astro";
+import Work from "@/components/Work.astro";
+import Archive from "@/components/Archive.astro";
+import Stack from "@/components/Stack.astro";
+import Contact from "@/components/Contact.astro";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const all = await getCollection("projects");
+const byOrder = (a: (typeof all)[number], b: (typeof all)[number]) =>
+  a.data.order - b.data.order;
+
+const featured = all.filter((p) => p.data.tier === "featured").sort(byOrder);
+const archive = all.filter((p) => p.data.tier === "archive").sort(byOrder);
+---
+
+<Nav lang={lang} />
+<main id="main">
+  <Hero lang={lang} />
+  <Now lang={lang} />
+  <Work lang={lang} projects={featured} />
+  <Archive lang={lang} projects={archive} />
+  <Stack lang={lang} />
+</main>
+<Contact lang={lang} />

@@ -1,22 +1,31 @@
 ---
 import { PLATZI_PROFILE } from "@/consts";
+import { useTranslations, type Lang } from "@/i18n/ui";
 
-/* Backend leads — the ordering is the positioning. */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/* Backend leads — the ordering is the positioning. Tech names stay as-is;
+   descriptive phrases and group names are translated. */
 const groups = [
   {
-    name: "Backend",
+    name: t("stack.group.backend"),
     items: [
       "NestJS",
       "Express.js",
-      "Node.js",
       "PostgreSQL",
+      "Prisma",
       "Supabase",
-      "REST API design",
-      "Auth & authorization",
+      t("stack.item.rest"),
+      t("stack.item.auth"),
     ],
   },
   {
-    name: "Frontend",
+    name: t("stack.group.frontend"),
     items: [
       "React",
       "Next.js",
@@ -24,38 +33,31 @@ const groups = [
       "JavaScript",
       "Tailwind CSS",
       "HTML5 / CSS3",
-      "WordPress (Elementor)",
     ],
   },
   {
-    name: "DevOps & tools",
-    items: ["Git", "GitHub", "Docker", "Vercel", "Figma", "ClickUp", "Trello"],
+    name: t("stack.group.devops"),
+    items: ["Git / GitHub", "Docker", "Vercel", "Figma", "ClickUp / Trello", "Slack", "Claude Code"],
   },
   {
-    name: "AI and Data Analysis",
-    items: ["Claude Code", "v0", "Tableau", "SQL", "Google Sheets API"],
+    name: t("stack.group.languages"),
+    items: [t("stack.item.spanish"), t("stack.item.english")],
   },
 ];
 
 /* `href` is optional — an entry without one renders as plain text rather than
-   a dead link. Add URLs here as they become available. */
+   a dead link. */
 const credentials = [
+  { label: t("stack.cred1.label"), detail: t("stack.cred1.detail") },
+  { label: t("stack.cred2.label"), detail: t("stack.cred2.detail") },
   {
-    label: "M.S. Information Systems — Data Analytics",
-    detail: "Harding University · GPA 3.4",
-  },
-  {
-    label: "B.A. Computer Science",
-    detail: "Harding University · GPA 3.6 · Walton Scholar",
-  },
-  {
-    label: "Tableau Desktop Specialist",
-    detail: "Verify on Credly",
+    label: t("stack.cred3.label"),
+    detail: t("stack.cred3.detail"),
     href: "https://www.credly.com/badges/3b5feb06-6250-49fb-ac48-5a55484ab231",
   },
   {
-    label: "TypeScript · Full Stack JavaScript · Supabase",
-    detail: "Platzi certifications",
+    label: t("stack.cred4.label"),
+    detail: t("stack.cred4.detail"),
     href: PLATZI_PROFILE,
   },
 ];
@@ -63,9 +65,8 @@ const credentials = [
 
 <section id="stack" class="shell pb-16 md:pb-24" aria-labelledby="stack-heading">
   <div class="section-head">
-    <h2 id="stack-heading" class="eyebrow">Stack</h2>
+    <h2 id="stack-heading" class="eyebrow">{t("stack.eyebrow")}</h2>
     <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
-    <span class="font-mono text-eyebrow text-slate">ES native · EN C1</span>
   </div>
 
   <div class="mt-9 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
@@ -86,7 +87,7 @@ const credentials = [
   </div>
 
   <div class="mt-14">
-    <h3 class="eyebrow">Education & certifications</h3>
+    <h3 class="eyebrow">{t("stack.edu")}</h3>
     <ul class="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
       {
         credentials.map((c) => (

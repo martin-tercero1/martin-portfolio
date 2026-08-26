@@ -3,17 +3,26 @@
  * Signature element: the positioning statement rendered as an HTTP transaction.
  * Amber is reserved for the status line and latency — the metrics side of the page.
  */
+import { RESUME_PATH } from "@/consts";
+import { useTranslations, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
 const entries = [
-  { key: "role", value: `"Full Stack Developer"` },
-  { key: "focus", value: `"backend architecture"` },
-  { key: "owns", value: `["REST APIs", "system design", "CI/CD"]` },
-  { key: "stack", value: `["NestJS", "React", "Supabase"]` },
-  { key: "based", value: `"San Marcos, NI"` },
-  { key: "languages", value: `["es", "en"]` },
+  { key: "role", value: t("hero.json.role") },
+  { key: "ships", value: t("hero.json.ships") },
+  { key: "enjoys", value: t("hero.json.enjoys") },
+  { key: "ai", value: t("hero.json.ai") },
+  { key: "stack", value: t("hero.json.stack") },
+  { key: "based", value: t("hero.json.based") },
 ];
 
 // Each line is one HTML string so no source whitespace lands between tokens.
-import { RESUME_PATH } from "@/consts";
 
 const responseLines = [
   { indent: 0, html: `<span class="text-slate">{</span>` },
@@ -33,19 +42,17 @@ const responseLines = [
   <div class="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
     <!-- Thesis -->
     <div class="hero-copy min-w-0">
-      <p class="eyebrow mb-6">Nicaragua · Remote</p>
+      <p class="eyebrow mb-6">{t("hero.eyebrow")}</p>
 
       <h1
         class="font-display text-[2.5rem] font-medium leading-[1.06] tracking-[-0.02em] text-ink sm:text-[3.25rem] lg:text-[3.75rem]"
       >
-        I own the boundary between the frontend and
-        <span class="text-cobalt">everything behind it</span>.
+        {t("hero.h1.pre")}<span class="text-cobalt">{t("hero.h1.mark")}</span
+        >{t("hero.h1.post")}
       </h1>
 
       <p class="mt-7 max-w-prose text-lg leading-relaxed text-slate">
-        Full stack developer, four years in. I design and maintain the REST
-        APIs, integrations, and server-side logic that React apps depend on —
-        currently architecting backend systems at Top Floor Marketing.
+        {t("hero.lede")}
       </p>
 
       <div class="mt-9 flex flex-wrap items-center gap-3">
@@ -53,20 +60,20 @@ const responseLines = [
           href="#work"
           class="rounded border border-cobalt bg-cobalt px-5 py-2.5 font-mono text-sm text-ground no-underline transition-colors hover:bg-cobalt-dim hover:border-cobalt-dim"
         >
-          See the work
+          {t("hero.cta.work")}
         </a>
         <a
           href="#contact"
           class="rounded border border-line px-5 py-2.5 font-mono text-sm text-ink no-underline transition-colors hover:border-cobalt hover:text-cobalt"
         >
-          Get in touch
+          {t("hero.cta.contact")}
         </a>
         <a
           href={RESUME_PATH}
-          download
+          download="Martin-Tercero-Resume.pdf"
           class="link-underline ml-1 font-mono text-sm"
         >
-          Résumé ↓
+          {t("hero.cta.resume")}
         </a>
       </div>
     </div>

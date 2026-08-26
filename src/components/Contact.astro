@@ -1,11 +1,24 @@
 ---
 import { EMAIL, LINKEDIN, GITHUB, RESUME_PATH } from "@/consts";
+import { useTranslations, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 
 const links = [
   { label: "Email", value: EMAIL, href: `mailto:${EMAIL}` },
   { label: "LinkedIn", value: "in/martin-tercero", href: LINKEDIN },
   { label: "GitHub", value: "martin-tercero1", href: GITHUB },
-  { label: "Résumé", value: "Download PDF ↓", href: RESUME_PATH, download: true },
+  {
+    label: t("contact.resume.label"),
+    value: t("contact.resume.value"),
+    href: RESUME_PATH,
+    download: "Martin-Tercero-Resume.pdf",
+  },
 ];
 const year = new Date().getFullYear();
 ---
@@ -14,15 +27,14 @@ const year = new Date().getFullYear();
   <div class="shell py-16 md:py-20">
     <div class="grid gap-12 lg:grid-cols-[1fr_auto] lg:gap-20">
       <div>
-        <p class="eyebrow mb-5">Contact</p>
+        <p class="eyebrow mb-5">{t("contact.eyebrow")}</p>
         <h2
           class="max-w-[18ch] font-display text-3xl font-medium leading-tight tracking-tight text-ink sm:text-4xl"
         >
-          Have a backend that needs an owner?
+          {t("contact.heading")}
         </h2>
         <p class="mt-5 max-w-prose leading-relaxed text-slate">
-          I'm open to full-time roles and client work, remote from Nicaragua 🇳🇮 and
-          working comfortably across US time zones in English or Spanish.
+          {t("contact.blurb")}
         </p>
       </div>
 
@@ -49,7 +61,7 @@ const year = new Date().getFullYear();
     </div>
 
     <p class="mt-16 font-mono text-xs text-slate">
-      © {year} Martin Tercero Alfaro · Full Stack Developer
+      © {year} Martin Tercero Alfaro · {t("contact.credit")}
     </p>
   </div>
 </footer>

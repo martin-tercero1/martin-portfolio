@@ -1,11 +1,14 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { useTranslations, pick, type Lang } from "@/i18n/ui";
 
 interface Props {
+  lang: Lang;
   projects: CollectionEntry<"projects">[];
 }
 
-const { projects } = Astro.props;
+const { lang, projects } = Astro.props;
+const t = useTranslations(lang);
 
 const methodClass: Record<string, string> = {
   GET: "method-get",
@@ -22,10 +25,10 @@ const methodClass: Record<string, string> = {
 */}
 <section id="work" class="shell pb-16 md:pb-24" aria-labelledby="work-heading">
   <div class="section-head">
-    <h2 id="work-heading" class="eyebrow">Selected work</h2>
+    <h2 id="work-heading" class="eyebrow">{t("work.eyebrow")}</h2>
     <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
     <span class="font-mono text-eyebrow text-slate">
-      {projects.length} endpoints
+      {projects.length} {t("work.count")}
     </span>
   </div>
 
@@ -35,7 +38,7 @@ const methodClass: Record<string, string> = {
     {/* Route list */}
     <div
       role="tablist"
-      aria-label="Selected projects"
+      aria-label={t("work.tablist")}
       class="work-rail relative flex overflow-x-auto border-b border-line lg:flex-col lg:overflow-x-visible lg:border-b-0 lg:border-r"
     >
       <span class="work-indicator" aria-hidden="true"></span>
@@ -80,9 +83,9 @@ const methodClass: Record<string, string> = {
           const p = project.data;
           const gone = p.status === "410 Gone";
           const rows = [
-            { term: "The problem", def: p.problem },
-            { term: "What I built", def: p.built },
-            { term: "What was hard", def: p.hard },
+            { term: t("work.row.problem"), def: pick(lang, p.problem ?? "", p.problem_es) },
+            { term: t("work.row.built"), def: pick(lang, p.built ?? "", p.built_es) },
+            { term: t("work.row.hard"), def: pick(lang, p.hard ?? "", p.hard_es) },
           ].filter((row) => row.def);
 
           return (
@@ -111,21 +114,23 @@ const methodClass: Record<string, string> = {
                     {p.title}
                   </h3>
                   <p class="mt-1.5 font-mono text-xs text-slate">
-                    {p.context} · {p.year}
+                    {pick(lang, p.context, p.context_es)} · {p.year}
                   </p>
-                  <p class="mt-2 font-mono text-xs text-cobalt">{p.role}</p>
+                  <p class="mt-2 font-mono text-xs text-cobalt">
+                    {pick(lang, p.role, p.role_es)}
+                  </p>
 
                   <p class="mt-5 max-w-prose leading-relaxed text-ink/90">
-                    {p.summary}
+                    {pick(lang, p.summary, p.summary_es)}
                   </p>
 
                   {gone && p.statusNote && (
                     <p class="mt-5 border-l-2 border-line bg-ground/60 py-2.5 pl-4 pr-3 text-sm leading-relaxed text-slate">
-                      {p.statusNote}
+                      {pick(lang, p.statusNote, p.statusNote_es)}
                     </p>
                   )}
 
-                  <ul class="mt-6 flex flex-wrap gap-2" aria-label="Stack">
+                  <ul class="mt-6 flex flex-wrap gap-2" aria-label={t("work.stack")}>
                     {p.stack.map((tech) => (
                       <li class="chip">{tech}</li>
                     ))}
@@ -140,7 +145,7 @@ const methodClass: Record<string, string> = {
                           rel="noopener noreferrer"
                           class="link-underline font-mono text-sm"
                         >
-                          Visit site ↗
+                          {t("work.visit")}
                         </a>
                       )}
                       {p.sourceCode && (
@@ -150,7 +155,7 @@ const methodClass: Record<string, string> = {
                           rel="noopener noreferrer"
                           class="link-underline font-mono text-sm"
                         >
-                          Source ↗
+                          {t("work.source")}
                         </a>
                       )}
                     </div>

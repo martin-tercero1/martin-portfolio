@@ -1,44 +1,47 @@
 ---
+import { useTranslations, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
 /** Only resume-backed numbers appear here. Amber marks the metric, nothing else. */
 const metrics = [
-  { value: "~20%", label: "faster integration turnaround at Top Floor" },
-  { value: "4+", label: "years shipping production software" },
-  { value: "3+", label: "client sites delivered for US & LATAM businesses" },
+  { value: t("now.metric1.value"), label: t("now.metric1.label") },
+  { value: t("now.metric2.value"), label: t("now.metric2.label") },
+  { value: t("now.metric3.value"), label: t("now.metric3.label") },
 ];
 ---
 
 <section class="shell pb-16 md:pb-24" aria-labelledby="now-heading">
   <div class="section-head">
-    <h2 id="now-heading" class="eyebrow">Currently</h2>
+    <h2 id="now-heading" class="eyebrow">{t("now.eyebrow")}</h2>
     <span class="h-px flex-1 bg-line" aria-hidden="true"></span>
-    <span class="font-mono text-eyebrow text-slate">Feb 2025 — present</span>
+    <span class="font-mono text-eyebrow text-slate">{t("now.period")}</span>
   </div>
 
   <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
     <div>
       <h3 class="font-display text-2xl font-medium tracking-tight text-ink">
-        Backend Developer — Top Floor Marketing
+        {t("now.role")}
       </h3>
 
       <p
         class="mt-5 inline-flex flex-wrap items-baseline gap-x-2.5 gap-y-1 border-l-2 border-signal bg-signal/[0.07] py-2 pl-4 pr-5"
       >
         <span class="font-mono text-eyebrow uppercase text-signal">
-          MVP 2025
+          {t("now.award.tag")}
         </span>
-        <span class="text-sm text-ink">
-          Awarded most valuable player of the software team.
-        </span>
+        <span class="text-sm text-ink">{t("now.award.text")}</span>
       </p>
 
-      <p class="mt-5 max-w-prose leading-relaxed text-slate">
-        I architect and optimize the server-side logic behind React and Vite
-        client apps, designing the NestJS REST APIs that carry frontend features
-        and third-party integrations. Alongside the feature work I refactor
-        legacy modules, review code, and maintain the CI/CD pipeline — the
-        unglamorous work that keeps response times and availability where they
-        should be.
-      </p>
+      <p
+        class="mt-5 max-w-prose leading-relaxed text-slate"
+        set:html={t("now.blurb")}
+      />
     </div>
 
     <dl
